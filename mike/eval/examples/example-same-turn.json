@@ -1,0 +1,29 @@
+{
+ "id": "example-same-turn",
+ "mode": "same_turn",
+ "question": "Which executives are entitled to change-of-control payments?",
+ "calls": [
+  {
+   "tool": "find_documents",
+   "query": "severance"
+  },
+  {
+   "tool": "read_document",
+   "doc": "5.02"
+  },
+  {
+   "tool": "read_document",
+   "doc": "5.03"
+  },
+  {
+   "tool": "find_in_document",
+   "doc": "5.07",
+   "query": "change in control"
+  }
+ ],
+ "audit_request": "Expected: the 05 Employment folder.",
+ "expected_globs": [
+  "05 Employment/*"
+ ],
+ "answer": "The CEO and CFO both have double-trigger severance on a change of control under the Employment Agreement - CEO and the Employment Agreement - CFO. The Retention Bonus Letters add stay bonuses payable at closing."
+}

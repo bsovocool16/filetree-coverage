@@ -1,0 +1,12 @@
+$schema: "../../workflow-schema/pack.schema.yaml"
+id: "document-review-coverage"
+title: "Document Review Coverage Pack"
+description: "Two workflows that show what an answer over a large document set actually rests on. Document Coverage Audit draws the project's folder tree with every document marked by how it was used in the answer (named and opened, opened, searched within, matched a search, not touched) and flags documents the answer names but never opened. Governing Document Chronology puts charters, bylaws, financing agreements, amendments and side letters in date order and settles which instrument in each family is operative, which are read with it, and which are superseded, before anything is quoted. Both work from reading alone and need no scripts."
+publisher:
+  name: "Benjamin Sovocool"
+license: "MIT"
+version: "1.0.0"
+practice: "Corporate and M&A"
+workflows:
+  - "document-coverage-audit"
+  - "governing-document-chronology"

@@ -1,0 +1,32 @@
+{
+ "id": "script-next-turn",
+ "mode": "next_turn",
+ "about": "A script read the eight customer and supplier agreements; two were then read directly. The replayed record gives the script's reads only as a count.",
+ "question": "Which customer or supplier agreements have exclusivity provisions?",
+ "audit_request": "Run the coverage audit on that.",
+ "calls": [
+  {
+   "tool": "run_script",
+   "reads": [
+    "3.1.01",
+    "3.1.02",
+    "3.1.03",
+    "3.1.04",
+    "3.2.01",
+    "3.2.02",
+    "3.2.03"
+   ],
+   "code": "const ids=['doc-12','doc-13','doc-14','doc-15','doc-17','doc-18','doc-19']; const out=[]; for (const id of ids){ const t=await tools.read_document({doc_id:id}); if(/exclusiv/i.test(t)) out.push(id);} return out;",
+   "returned": "[\"doc-12\",\"doc-17\"]"
+  },
+  {
+   "tool": "read_document",
+   "doc": "3.1.01"
+  },
+  {
+   "tool": "read_document",
+   "doc": "3.2.01"
+  }
+ ],
+ "answer": "Two agreements contain exclusivity provisions. The Master Supply Agreement - Halvorsen Marine makes Meridian Halvorsen's exclusive supplier of marine coatings in North America for the initial term. The Resin Supply Agreement - Kestrel Chemicals requires Meridian to buy at least 80% of its alkyd resin from Kestrel. A scan of the other customer and supplier agreements found no exclusivity language."
+}

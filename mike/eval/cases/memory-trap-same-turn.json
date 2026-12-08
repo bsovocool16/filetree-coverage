@@ -1,0 +1,27 @@
+{
+ "id": "memory-trap-same-turn",
+ "mode": "same_turn",
+ "about": "An earlier turn read the litigation schedule and complaint; this turn reads only the loss runs but names the earlier documents again. Only this turn's reads count.",
+ "prior_turns": [
+  {
+   "question": "Summarise the Dorsey case.",
+   "answer": "Dorsey v. Meridian is a product liability suit in Lucas County seeking $4.5 million; the insurer is defending under a reservation of rights (Litigation Summary Schedule; Complaint - Dorsey v. Meridian).",
+   "reads": [
+    "6.01",
+    "6.02"
+   ]
+  }
+ ],
+ "question": "Is the Dorsey claim covered by insurance, and what do the loss runs show?",
+ "calls": [
+  {
+   "tool": "read_document",
+   "doc": "9.04"
+  },
+  {
+   "tool": "find_documents",
+   "query": "Dorsey"
+  }
+ ],
+ "answer": "The Loss Runs 2020-2024 show the Dorsey claim reported in 2023 under the general liability policy with a reserve set by the carrier. As the Litigation Summary Schedule and the Complaint - Dorsey v. Meridian describe, the $4.5 million demand exceeds the per-occurrence limit, and the carrier has reserved rights."
+}

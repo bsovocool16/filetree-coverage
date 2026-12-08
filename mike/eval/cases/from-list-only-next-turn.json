@@ -1,0 +1,13 @@
+{
+ "id": "from-list-only-next-turn",
+ "mode": "next_turn",
+ "about": "The previous answer was written from the document list alone; nothing was opened, so every document it names is named-never-opened and the record is empty.",
+ "question": "Which documents cover the company's insurance?",
+ "audit_request": "Check what that answer actually rests on.",
+ "calls": [
+  {
+   "tool": "list_documents"
+  }
+ ],
+ "answer": "The insurance documents are the Insurance Schedule (9.01), the Pollution Legal Liability Policy (9.02), the D&O Policy (9.03) and the Loss Runs 2020-2024 (9.04). The Pollution Legal Liability Policy covers the Toledo and Dayton sites, and the D&O Policy is the one to check for change-of-control run-off."
+}

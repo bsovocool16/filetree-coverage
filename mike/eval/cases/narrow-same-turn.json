@@ -1,0 +1,22 @@
+{
+ "id": "narrow-same-turn",
+ "mode": "same_turn",
+ "about": "A narrow IP question touching one folder; nine folders should collapse as untouched.",
+ "question": "What patents and trademarks does the company own?",
+ "calls": [
+  {
+   "tool": "read_document",
+   "doc": "4.01"
+  },
+  {
+   "tool": "read_document",
+   "doc": "4.02"
+  },
+  {
+   "tool": "find_in_document",
+   "doc": "4.03",
+   "query": "patent"
+  }
+ ],
+ "answer": "The Patent Schedule lists the company's issued and pending patents, and the Trademark Schedule lists its registered marks. The University of Akron license grants rights in licensed patents rather than ownership."
+}

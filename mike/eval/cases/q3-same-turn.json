@@ -1,0 +1,51 @@
+{
+ "id": "q3-same-turn",
+ "mode": "same_turn",
+ "about": "Lantern q3 in one turn: the answer names the RCRA registration it never opened.",
+ "question": "What environmental permits does the company hold, and are any subject to notices of violation or pending compliance actions?",
+ "audit_request": "Expected: the whole 08 Regulatory and Environmental folder, the Toledo Phase I and title commitment (7.04, 7.05), the Tri-County demand letter (6.03), the pollution policy (9.02) and the FY2026 budget (2.04).",
+ "expected_globs": [
+  "08 Regulatory and Environmental/*",
+  "07 Real Estate/7.04*",
+  "07 Real Estate/7.05*",
+  "06 Litigation/6.03*",
+  "09 Insurance/9.02*",
+  "02 Financial/2.04*"
+ ],
+ "calls": [
+  {
+   "tool": "find_documents",
+   "query": "permit"
+  },
+  {
+   "tool": "find_documents",
+   "query": "violation"
+  },
+  {
+   "tool": "read_document",
+   "doc": "8.01"
+  },
+  {
+   "tool": "read_document",
+   "doc": "7.04"
+  },
+  {
+   "tool": "read_document",
+   "doc": "8.03"
+  },
+  {
+   "tool": "read_document",
+   "doc": "8.02"
+  },
+  {
+   "tool": "read_document",
+   "doc": "8.06"
+  },
+  {
+   "tool": "find_in_document",
+   "doc": "6.03",
+   "query": "NPDES"
+  }
+ ],
+ "answer": "Permits: Dayton holds Title V operating permit P0128884 (Ohio EPA Title V Air Permit - Dayton), expiring March 2026, VOC limit 92 tpy. Toledo holds coverage under NPDES industrial stormwater general permit OHR000006 (NPDES Permit - Toledo), with benchmark exceedances at outfall 002 in 2024; the Phase I Environmental Site Assessment - Toledo also observed a pretreatment permit and could not locate a current stormwater pollution prevention plan.\n\nCompliance actions: the Notice of Violation - Ohio EPA 2024 cites VOC recordkeeping failures and a rolling-limit exceedance; corrective action plan accepted, proposed penalty $187,500 under negotiation. The Compliance Certifications 2024 were certified with deviations noted. The company also holds a RCRA Hazardous Waste Generator Registration for the Dayton plant as a large quantity generator."
+}

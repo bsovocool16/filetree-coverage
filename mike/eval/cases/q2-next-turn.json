@@ -1,0 +1,50 @@
+{
+ "id": "q2-next-turn",
+ "mode": "next_turn",
+ "about": "Lantern q2 audited in the following turn from Mike's replayed record of reads only.",
+ "question": "Is there any pending or threatened litigation against the company, and what is the potential exposure?",
+ "audit_request": "Audit that answer. I'd expect it to rest on the whole 06 Litigation folder, the FY2024 audited financials, the loss runs, the 2024 Ohio EPA notice of violation, the Ohio sales and use tax audit and the 2024 board minutes.",
+ "expected_globs": [
+  "06 Litigation/*",
+  "02 Financial/2.02*",
+  "09 Insurance/9.04*",
+  "08 Regulatory and Environmental/8.03*",
+  "10 Tax/10.03*",
+  "01 Corporate/1.05*"
+ ],
+ "calls": [
+  {
+   "tool": "find_documents",
+   "query": "litigation"
+  },
+  {
+   "tool": "find_documents",
+   "query": "demand"
+  },
+  {
+   "tool": "read_document",
+   "doc": "6.01"
+  },
+  {
+   "tool": "read_document",
+   "doc": "6.02"
+  },
+  {
+   "tool": "read_document",
+   "doc": "6.03"
+  },
+  {
+   "tool": "read_document",
+   "doc": "6.05"
+  },
+  {
+   "tool": "read_document",
+   "doc": "2.02"
+  },
+  {
+   "tool": "read_document",
+   "doc": "6.06"
+  }
+ ],
+ "answer": "Pending: Dorsey v. Meridian Coatings, Inc. (Lucas County, Case No. CI-2023-1187), product liability / failure to warn, demand $4.5 million, insurer defending under reservation of rights, trial November 2025, per the Litigation Summary Schedule and the Complaint - Dorsey v. Meridian. Threatened: the Tri-County Water District's May 28, 2024 Demand Letter asserts CWA and NPDES violations from Toledo stormwater discharges, demands $2.3 million and threatens a citizen suit; the Executed Tolling Agreement extends limitations through March 31, 2026. Agency: EEOC Charge 2024 (age discrimination, 2024 RIF), position statement filed, no determination. The Audited Financial Statements FY2024 carry an environmental accrual of $1.1 million and describe Dorsey as pending. Stated demands total about $6.8 million; the only reserve figure seen is the $1.1 million accrual. I did not open the loss runs or the settlement agreement with the former distributor."
+}

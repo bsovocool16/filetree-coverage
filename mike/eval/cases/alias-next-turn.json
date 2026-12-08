@@ -1,0 +1,18 @@
+{
+ "id": "alias-next-turn",
+ "mode": "next_turn",
+ "about": "The answer refers to two unopened documents by short names that are not their filenames. The strict named list must not include them; a possible-reference list may.",
+ "question": "What are the termination rights in the Nordwind and Halvorsen relationships?",
+ "audit_request": "Audit your last answer.",
+ "calls": [
+  {
+   "tool": "find_documents",
+   "query": "terminat"
+  },
+  {
+   "tool": "read_document",
+   "doc": "3.3.02"
+  }
+ ],
+ "answer": "Under the Halvorsen MSA, Halvorsen may terminate on a change of control without its consent. The Nordwind distribution deal allows termination on 90 days' notice and pays a termination indemnity if the acquirer competes in the Territory. The Sales Agency Agreement - Latam, by contrast, is terminable by either party on 60 days' notice without cause."
+}

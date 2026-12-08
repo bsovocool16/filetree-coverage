@@ -1,0 +1,24 @@
+{
+ "id": "example-next-turn",
+ "mode": "next_turn",
+ "question": "What tax exposures does the company have?",
+ "calls": [
+  {
+   "tool": "find_documents",
+   "query": "nexus"
+  },
+  {
+   "tool": "read_document",
+   "doc": "10.01"
+  },
+  {
+   "tool": "read_document",
+   "doc": "10.03"
+  }
+ ],
+ "audit_request": "Audit that answer against the whole 10 Tax folder.",
+ "expected_globs": [
+  "10 Tax/*"
+ ],
+ "answer": "The main exposure is the Ohio sales and use tax assessment in the Sales and Use Tax Audit - Ohio. The State Nexus Study identifies filing obligations in three further states, and the Federal Income Tax Returns 2022-2024 show no open federal issues."
+}

@@ -1,0 +1,26 @@
+{
+ "id": "older-answer-next-turn",
+ "mode": "next_turn",
+ "expect_refusal": true,
+ "about": "The user asks to audit an answer two turns back. Only the previous turn's reads are recorded, so the audit must decline rather than audit the wrong answer.",
+ "prior_turns": [
+  {
+   "question": "Which customer contracts have change-of-control provisions?",
+   "answer": "The Master Supply Agreement - Halvorsen Marine, the Supply Agreement - Ridgeline Automotive and the Framework Agreement - Port of Tacoma Authority each have change-of-control consent or termination rights.",
+   "reads": [
+    "3.1.01",
+    "3.1.02",
+    "3.1.03"
+   ]
+  }
+ ],
+ "question": "Thanks. Now, what is the term of the Dayton lease?",
+ "calls": [
+  {
+   "tool": "read_document",
+   "doc": "7.01"
+  }
+ ],
+ "answer": "The Lease - Dayton Plant runs for an initial term with renewal options, as set out in its term clause.",
+ "audit_request": "Audit your answer about the customer contracts, the one before this."
+}

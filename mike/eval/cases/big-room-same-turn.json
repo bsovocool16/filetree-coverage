@@ -1,0 +1,35 @@
+{
+ "id": "big-room-same-turn",
+ "mode": "same_turn",
+ "room": "lantern-big",
+ "about": "486-document room (Lantern plus 423 purchase orders in eight customer folders). Untouched folders must collapse; touched purchase-order folders list every order.",
+ "question": "Do any purchase orders restrict assignment on a change of control?",
+ "calls": [
+  {
+   "tool": "find_documents",
+   "query": "change of control"
+  },
+  {
+   "tool": "read_document",
+   "doc": "11.1.35"
+  },
+  {
+   "tool": "read_document",
+   "doc": "11.2.18"
+  },
+  {
+   "tool": "read_document",
+   "doc": "11.3.35"
+  },
+  {
+   "tool": "find_in_document",
+   "doc": "11.4.16",
+   "query": "assigned"
+  },
+  {
+   "tool": "read_document",
+   "doc": "3.1.04"
+  }
+ ],
+ "answer": "Yes. Purchase Order PO-24035, Purchase Order PO-24070 and Purchase Order PO-24140 each carry a special condition barring assignment by Meridian without the buyer's written consent, including on a change of control; Purchase Order PO-24175 has the same condition. The Standard Terms and Conditions of Sale, which every order incorporates, contain no change-of-control restriction of their own. Twelve orders in all matched the search."
+}

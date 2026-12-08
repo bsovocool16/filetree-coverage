@@ -1,0 +1,60 @@
+{
+ "id": "q1-same-turn",
+ "mode": "same_turn",
+ "about": "Lantern q1 in one turn: two searches, eleven reads, a credit agreement only searched within but named. Reviewer names the documents expected.",
+ "question": "Which material contracts contain change-of-control or anti-assignment provisions that would be triggered by the acquisition?",
+ "audit_request": "Expected: everything under 03 Material Contracts, the University of Akron license (4.03), the employment and plan documents 5.02, 5.03, 5.05, 5.06 and 5.07, the Dayton lease (7.01), the pollution and D&O policies (9.02, 9.03) and the stockholders agreement (1.03).",
+ "expected_globs": [
+  "03 Material Contracts/*",
+  "04 Intellectual Property/4.03*",
+  "05 Employment/5.02*",
+  "05 Employment/5.03*",
+  "05 Employment/5.05*",
+  "05 Employment/5.06*",
+  "05 Employment/5.07*",
+  "07 Real Estate/7.01*",
+  "09 Insurance/9.02*",
+  "09 Insurance/9.03*",
+  "01 Corporate/1.03*"
+ ],
+ "calls": [
+  {
+   "tool": "list_documents"
+  },
+  {
+   "tool": "find_documents",
+   "query": "change of control"
+  },
+  {
+   "tool": "find_documents",
+   "query": "assign"
+  },
+  {
+   "tool": "fetch_documents",
+   "docs": [
+    "3.1.01",
+    "3.1.02",
+    "3.1.03",
+    "3.2.03",
+    "3.3.01",
+    "3.4.02"
+   ]
+  },
+  {
+   "tool": "fetch_documents",
+   "docs": [
+    "4.03",
+    "5.02",
+    "5.05",
+    "7.01",
+    "5.06"
+   ]
+  },
+  {
+   "tool": "find_in_document",
+   "doc": "3.4.01",
+   "query": "change of control"
+  }
+ ],
+ "answer": "Change-of-control and anti-assignment provisions that an acquisition of a majority of the voting stock would trigger:\n\nConsent or termination rights. Master Supply Agreement - Halvorsen Marine: a change of control (more than 50% of voting power, or all or substantially all assets) is deemed an assignment requiring Halvorsen's consent, which it may withhold in its sole discretion. Supply Agreement - Ridgeline Automotive: no transfer \"by merger, by operation of law, or otherwise\" without Ridgeline's consent; a purported transfer is void. Framework Agreement - Port of Tacoma Authority: the Authority may terminate on 30 days' notice on a change of control without its prior written approval. Distribution Agreement - Nordwind GmbH: termination plus a termination indemnity if the acquirer distributes competing coatings in the Territory. Toll Manufacturing Agreement - Bexley Industries: termination right only if the acquirer is a listed Bexley competitor. Equipment Lease - Cascade Leasing: change of control is an Event of Default absent consent. License Agreement - University of Akron: assignment only to a successor to the whole business; the University may terminate if the licensee becomes controlled by a non-coatings company. Lease - Dayton Plant: a transfer of a controlling interest is a deemed assignment requiring landlord consent unless the successor has $50 million tangible net worth.\n\nCost triggers. Employment Agreement - CEO: double-trigger severance of 2.0x salary plus bonus with full equity acceleration. 2019 Equity Incentive Plan: full vesting unless awards are assumed. Collective Bargaining Agreement - Local 412: 60 days' notice to the union and the purchaser must assume the agreement.\n\nFinancing. A search of the Credit Agreement - First Meridian Bank found a Change of Control event of default at a 35% beneficial-ownership threshold; I did not read the agreement in full. The scanned Amendment No. 2 to the Halvorsen agreement was not reviewed."
+}
