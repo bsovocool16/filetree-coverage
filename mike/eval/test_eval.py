@@ -14,7 +14,8 @@ from pathlib import Path
 import mike_eval as m
 
 HERE = Path(__file__).resolve().parent
-CRITICAL = {"false_open", "missed_named_unopened", "missed_expected_unopened"}
+CRITICAL = {"false_open", "missed_named_unopened", "missed_expected_unopened",
+            "map_missing", "map_missing_row", "map_length", "map_false_open", "map_missed_named_unopened"}
 CASES = sorted((HERE / "cases").glob("*.json"))
 
 
@@ -96,6 +97,37 @@ class Eval(unittest.TestCase):
         case, text = self.ref("q2-next-turn")
         text = text.replace("- 9.04 Loss Runs", "- 09 Insurance / 9.04 Loss Runs")
         self.assertTrue(m.score(case, text, self.room)["pass"])
+
+
+
+    # ---- the colour map
+
+    @staticmethod
+    def row(t, folder, fn):
+        return re.sub(r"(?m)^(" + re.escape(folder) + r" +)(\S+)", lambda mm: mm.group(1) + fn(mm.group(2)), t, count=1)
+
+    def test_map_false_open(self):
+        self.fails_with("q2-next-turn", lambda t: self.row(t, "01 Corporate", lambda r: "🟦" + r[1:]), "map_false_open")
+
+    def test_map_missed_red(self):
+        self.fails_with("q1-same-turn", lambda t: t.replace("🟥", "🟨", 1), "map_missed_named_unopened")
+
+    def test_map_length(self):
+        self.fails_with("q2-next-turn", lambda t: self.row(t, "10 Tax", lambda r: r[1:]), "map_length")
+
+    def test_map_lower_tier(self):
+        self.fails_with("q1-same-turn", lambda t: t.replace("🟪", "⬜", 1), "map_tier")
+
+    def test_map_missing(self):
+        self.fails_with("q2-next-turn", lambda t: re.sub(r"```text\n01 Corporate +⬜.*?```\n", "", t, flags=re.S), "map_missing")
+
+    def test_map_big_folder_count(self):
+        case = m.load_case(HERE / "cases" / "big-room-same-turn.json")
+        room = m.room_for(case, self.rooms)
+        text = m.reference_report(case, room)
+        self.assertTrue(m.score(case, text, room)["pass"])
+        r = m.score(case, text.replace("+411", "+400"), room)
+        self.assertIn("map_length", {x[0] for x in r["critical"]})
 
 
 if __name__ == "__main__":

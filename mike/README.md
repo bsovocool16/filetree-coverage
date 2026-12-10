@@ -24,7 +24,7 @@ The Python tools are the oracles. `build_coverage.py` grades the coverage audit,
 
 ### Document Coverage Audit
 
-`eval/mike_eval.py` builds a 63-document data room (`lantern`) and a 486-document one (`lantern-big`), renders 11 cases, and scores each report file by file. A run fails on any critical error: marking an unopened document as opened, or missing a document that was named or expected but never opened.
+`eval/mike_eval.py` builds a 63-document data room (`lantern`) and a 486-document one (`lantern-big`), renders 11 cases, and scores each report file by file. Since round 5 the report opens with a colour map (one row of emoji squares per top-level folder), and the scorer checks every square against the oracle. A run fails on any critical error: marking an unopened document as opened, or missing a document that was named or expected but never opened.
 
 Cases cover same-turn and next-turn audits, answers built only from the file list, an answer quoting a document from memory, script reads, aliases, index-number references, a 486-document room, and a request to audit an older answer (must refuse).
 
@@ -35,6 +35,7 @@ Cases cover same-turn and next-turn audits, answers built only from the file lis
 | 3 | Haiku | 11 | 11 |
 | 4 | Haiku (same-turn cases) | 6 | 6 |
 | Ablation: evidence rules removed | Haiku | 10 | 10, so the rules were cut |
+| 5: colour map added | Haiku (all 11), Sonnet (4) | 15 | 15, every map square matched the oracle |
 
 Remaining non-critical noise: Haiku sometimes lists a document matched only by alias under "named, never opened".
 

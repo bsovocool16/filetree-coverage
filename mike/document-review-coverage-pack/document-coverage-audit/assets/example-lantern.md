@@ -20,6 +20,20 @@ The answer names the Retention Bonus Letters, but only a search inside them ran,
 Evidence: this turn's tool calls.
 Opened 2 of 63 · named and opened 2 · named, never opened 1 · searched within 0 · matched a search only 1
 
+```text
+01 Corporate                     ⬜⬜⬜⬜⬜⬜⬜
+02 Financial                     ⬜⬜⬜⬜⬜
+03 Material Contracts            ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
+04 Intellectual Property         ⬜⬜⬜⬜⬜
+05 Employment                    ⬜🟩🟩⬜⬜🟪🟥
+06 Litigation                    ⬜⬜⬜⬜⬜⬜
+07 Real Estate                   ⬜⬜⬜⬜⬜
+08 Regulatory and Environmental  ⬜⬜⬜⬜⬜⬜⬜
+09 Insurance                     ⬜⬜⬜⬜
+10 Tax                           ⬜⬜⬜⬜
+```
+🟩 named and opened · 🟦 opened · 🟨 searched within · 🟪 matched a search · ⬜ not touched · 🟥 named, never opened
+
 `■` named and opened · `●` opened · `◐` searched within · `○` matched a search · `·` not touched · `!` named, never opened
 
 ```text
@@ -71,6 +85,20 @@ The previous turn also ran a project search, but the record does not show search
 ## Coverage
 Evidence: the application's record of the previous turn's tool calls (full reads only; searches were not recorded).
 Opened 2 of 63 · named and opened 2 · named, never opened 1 · searches not recorded
+
+```text
+01 Corporate                     ⬜⬜⬜⬜⬜⬜⬜
+02 Financial                     ⬜⬜⬜⬜⬜
+03 Material Contracts            ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜
+04 Intellectual Property         ⬜⬜⬜⬜⬜
+05 Employment                    ⬜⬜⬜⬜⬜⬜⬜
+06 Litigation                    ⬜⬜⬜⬜⬜⬜
+07 Real Estate                   ⬜⬜⬜⬜⬜
+08 Regulatory and Environmental  ⬜⬜⬜⬜⬜⬜⬜
+09 Insurance                     ⬜⬜⬜⬜
+10 Tax                           🟩🟥🟩⬜
+```
+🟩 named and opened · 🟦 opened · ⬜ not opened · 🟥 named, never opened
 
 `■` named and opened · `●` opened · `◐` searched within · `○` matched a search · `·` not touched · `!` named, never opened
 

@@ -368,6 +368,29 @@ def render(case, room, workflow: Path):
 
 WORDS = {"untouched": "not touched", "matched": "matched a search", "looked": "searched within only",
          "opened": "opened", "named": "named and opened"}
+SQUARE = {"named": "🟩", "opened": "🟦", "looked": "🟨", "matched": "🟪", "untouched": "⬜", "flag_named_unopened": "🟥"}
+SQUARE_TIER = {v: k for k, v in SQUARE.items()}
+MAP_LEGEND = "🟩 named and opened · 🟦 opened · 🟨 searched within · 🟪 matched a search · ⬜ not touched · 🟥 named, never opened"
+MAP_LEGEND_NEXT = "🟩 named and opened · 🟦 opened · ⬜ not opened · 🟥 named, never opened"
+MAP_CAP = 25
+
+
+def map_rows(files, tiers, nu):
+    """The expected map: per top-level folder, one mark per document, or for a
+    folder of more than MAP_CAP documents the touched ones plus an untouched count."""
+    rows = {}
+    for f in files:
+        rows.setdefault(f.split("/")[0], []).append("flag_named_unopened" if f in nu else tiers[f])
+    out = {}
+    for k, ms in rows.items():
+        if len(ms) > MAP_CAP:
+            t = [m for m in ms if m != "untouched"]
+            out[k] = (t, len(ms) - len(t))
+        else:
+            out[k] = (ms, 0)
+    return out
+
+
 SYMBOL = {"untouched": "·", "matched": "○", "looked": "◐", "opened": "●", "named": "■"}
 
 
@@ -385,6 +408,9 @@ def reference_report(case, room):
              f"Opened {opened} of {len(files)} · named and opened {c['named']} · named, never opened {len(nu)} · " +
              (f"searched within {sum(1 for f in files if tiers[f] == 'looked' and f not in nu)} · "
               f"matched a search only {sum(1 for f in files if tiers[f] == 'matched' and f not in nu)}" if same else "searches not recorded"),
+             "", "```text"] + [
+                 f"{k:<{max(len(x) for x in map_rows(files, tiers, nu))}}  " + "".join(SQUARE[t] for t in ms) + (f" +{n} ⬜" if n else "")
+                 for k, (ms, n) in map_rows(files, tiers, nu).items()] + ["```", MAP_LEGEND if same else MAP_LEGEND_NEXT,
              "", "`■` named and opened · `●` opened · `◐` searched within · `○` matched a search · `·` not touched · `!` named, never opened",
              "", "```text"]
 
@@ -500,7 +526,7 @@ def parse_report(text, files):
 
     for name in rest_of:
         for f in files:
-            if Path(f).parent.name == name and f not in marks:
+            if (f.startswith(name + "/") or ("/" + name + "/") in f) and f not in marks:
                 collapsed.add(f)
 
     def section(title_re):
@@ -528,6 +554,51 @@ def parse_report(text, files):
         "script": section(r"read by a script"),
         "script_count": script_count(text),
     }
+
+
+def parse_map(text):
+    """Rows of the colour map: label -> (marks, extra untouched count)."""
+    rows = {}
+    for block in re.findall(r"```[a-z]*\n(.*?)```", text, re.S):
+        block = block.replace("\ufe0f", "")
+        if not any(q in block for q in SQUARE_TIER):
+            continue
+        for ln in block.splitlines():
+            i = min([ln.find(q) for q in SQUARE_TIER if q in ln] or [-1])
+            if i < 0:
+                continue
+            label, body = ln[:i].strip(), ln[i:]
+            m = re.search(r"\+\s*(\d+)", body)
+            rows[label] = ([SQUARE_TIER[c] for c in body if c in SQUARE_TIER and not (m and c == "⬜" and body.index(c) > m.start())],
+                           int(m.group(1)) if m else 0)
+    return rows
+
+
+def score_map(report_text, files, tiers, nu):
+    crit, err = [], []
+    got = parse_map(report_text)
+    if not got:
+        return [("map_missing",)], []
+    for folder, (want, wn) in map_rows(files, tiers, nu).items():
+        num = folder.split()[0]
+        row = next((v for k, v in got.items() if k == folder or k.split()[:1] == [num]), None)
+        if row is None:
+            crit.append(("map_missing_row", folder))
+            continue
+        ms, n = row
+        if len(ms) + n != len(want) + wn or (wn and len(ms) != len(want)):
+            crit.append(("map_length", folder, len(ms) + n, len(want) + wn))
+            continue
+        for g, w in zip(ms, want):
+            if g == w:
+                continue
+            if w == "flag_named_unopened":
+                crit.append(("map_missed_named_unopened", folder))
+            elif g in ("named", "opened") and w not in ("named", "opened"):
+                crit.append(("map_false_open", folder, g, w))
+            else:
+                err.append(("map_tier", folder, g, w))
+    return crit, err
 
 
 def score(case, report_text, room):
@@ -583,6 +654,9 @@ def score(case, report_text, room):
                 err.append(("missed_script_read", f))
         elif r["script_count"] != o["script_read_count"]:
             err.append(("script_count", r["script_count"], o["script_read_count"]))
+    mc, me = score_map(report_text, files, o["tiers"], set(o["named_unopened"]))
+    crit += mc
+    err += me
     exact = sum(1 for f in files if (r["marks"].get(f) or ("untouched" if f in r["collapsed"] else None)) == o["tiers"][f]
                 or (f in o["named_unopened"] and f in flagged))
     # Pass = none of the mistakes that hide a gap: a document reported opened that

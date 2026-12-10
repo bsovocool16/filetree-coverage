@@ -1,6 +1,6 @@
 ---
 name: "document-coverage-audit"
-description: "Audit which project documents an answer actually rests on: what was opened, what only came up in a search, what the answer names without having opened, and which documents the reviewer expected that were never opened. Reports the project's folder tree marked document by document. Use after a diligence or review answer that will be relied on, or together with a question to answer it and audit it in the same turn."
+description: "Audit which project documents an answer actually rests on: what was opened, what only came up in a search, what the answer names without having opened, and which documents the reviewer expected that were never opened. Reports a one-screen colour map of the project, then its folder tree marked document by document. Use after a diligence or review answer that will be relied on, or together with a question to answer it and audit it in the same turn."
 license: "MIT"
 metadata:
   version: "1.0.0"
@@ -48,7 +48,14 @@ Map every document handle in the evidence to its folder path and filename from t
 ````
 ## Coverage
 Evidence: this turn's tool calls.
-Opened 9 of 63 · named and opened 7 · named, never opened 1 · searched within 2 · matched a search only 4
+Opened 9 of 486 · named and opened 7 · named, never opened 1 · searched within 2 · matched a search only 4
+
+```text
+01 Corporate                     ⬜⬜⬜⬜⬜⬜⬜
+03 Material Contracts            🟩⬜⬜🟪⬜⬜🟥⬜🟨⬜⬜🟩⬜
+11 Purchase Orders               🟩🟪🟪 +420 ⬜
+```
+🟩 named and opened · 🟦 opened · 🟨 searched within · 🟪 matched a search · ⬜ not touched · 🟥 named, never opened
 
 `■` named and opened · `●` opened · `◐` searched within · `○` matched a search · `·` not touched · `!` named, never opened
 
@@ -73,7 +80,8 @@ Opened 9 of 63 · named and opened 7 · named, never opened 1 · searched within
 ### Possible references, never opened
 ````
 
-- Folders in project order, indented two spaces per level. A folder in which no document was touched is one line, `· <folder>/  (<n> documents, none touched)`. In every other folder, each document gets its own line with its full filename, except that a folder holding more than 25 documents lists only its touched ones and then `· <n> more documents, none touched`.
+- **The map** comes first: one row per top-level folder, in project order, with the folder name padded so the squares line up. Each row has one square per document in that folder and all its subfolders, in project order, coloured by its mark: 🟩 `■`, 🟦 `●`, 🟨 `◐`, 🟪 `○`, ⬜ `·`, 🟥 `!`. A folder holding more than 25 documents shows squares for its touched documents only, then ` +<n> ⬜` for the rest. Count squares against the document list: a row with too many or too few is wrong. Next turn, use the legend `🟩 named and opened · 🟦 opened · ⬜ not opened · 🟥 named, never opened`.
+- **The tree** follows: folders in project order, indented two spaces per level. A folder in which no document was touched is one line, `· <folder>/  (<n> documents, none touched)`. In every other folder, each document gets its own line with its full filename, except that a folder holding more than 25 documents lists only its touched ones and then `· <n> more documents, none touched`.
 - The counts line uses the same categories as the marks. Next turn, replace the search counts with "searches not recorded".
 - Include each section below the tree only when it has entries. Give each entry its full filename and its mark in words. Under possible references, quote the answer's phrase and name the document it seems to mean.
 - End with two or three sentences in this order: documents named but never opened (the answer discusses documents it did not read; check them first); expected documents not opened; how many of the project's documents were not opened.
